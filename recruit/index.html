@@ -306,6 +306,9 @@ footer .en{color:#efe3cf;font-size:17px;display:block;margin-bottom:4px}
 .r-hero p{font-size:15.5px;line-height:1.9;color:#eadfca;max-width:30em}
 .btn-apply{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:60px;padding:14px 22px;background:var(--crust);color:#fff;font-weight:700;font-size:17px;letter-spacing:.04em;text-decoration:none;border-radius:999px;box-shadow:0 5px 0 var(--crust-deep);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
 .btn-apply:active{transform:translateY(3px);box-shadow:0 2px 0 var(--crust-deep)}
+.btn-apply.is-line{margin-top:16px;background:var(--line);box-shadow:0 5px 0 var(--line-deep)}
+.btn-apply.is-line:active{box-shadow:0 2px 0 var(--line-deep)}
+.btn-apply.is-line svg{flex:none;width:26px;height:26px}
 header.site .btn-apply{width:auto;min-height:40px;padding:6px 16px;font-size:13px;box-shadow:0 3px 0 var(--crust-deep)}
 .r-hero .btn-apply{margin-top:26px}
 .r-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
@@ -413,7 +416,7 @@ gtag('config', 'G-V3ES329JR0');
       <h2 class="rv" style="--d:.1s">応募の流れ</h2>
     </div>
     <div class="r-flow">
-      <div class="st rv"><h3>お電話でご応募</h3><p>お店の電話（086-436-6992）で受け付けています。営業時間中（8:00〜19:00・水曜定休）にお電話ください。できれば午前中にお願いします。</p></div>
+      <div class="st rv"><h3>お電話か公式LINEでご応募</h3><p>お店の電話（086-436-6992）で受け付けています。営業時間中（8:00〜19:00・水曜定休）にお電話ください。できれば午前中にお願いします。<br>公式LINEの場合は、友だち追加のあと、トークで「求人応募」とお送りください。</p></div>
       <div class="st rv" style="--d:.1s"><h3>面接</h3><p>履歴書をご用意ください。</p></div>
     </div>
   </div>
@@ -446,9 +449,10 @@ gtag('config', 'G-V3ES329JR0');
 <section class="final" id="apply">
   <div class="wrap">
     <h2 class="rv">ご応募、<br>お待ちしています。</h2>
-    <p class="rv" style="--d:.1s">お電話で受け付けています。<br>086-436-6992<br>営業時間 8:00〜19:00（水曜定休）<br>できれば午前中にお電話ください。</p>
+    <p class="rv" style="--d:.1s">お電話か公式LINEで受け付けています。<br>086-436-6992<br>営業時間 8:00〜19:00（水曜定休）<br>お電話は、できれば午前中にお願いします。<br>LINEの方は、友だち追加のあと<br>「求人応募」とお送りください。</p>
     <div class="cta-block rv" style="--d:.2s">
       <a href="tel:0864366992" class="btn-apply js-apply">電話で応募する</a>
+      <a href="https://line.me/R/ti/p/@847clohn" class="btn-apply is-line js-apply-line"><svg aria-hidden="true"><use href="#i-line"/></svg>公式LINEで応募する</a>
       <a class="back-link" href="../">お店のページを見る</a>
     </div>
   </div>
@@ -470,6 +474,9 @@ gtag('config', 'G-V3ES329JR0');
 <script>
 document.querySelector('.js-apply').addEventListener('click', function () {
   try { gtag('event', 'tel_click', { link_location: 'recruit' }); } catch (e) {}
+});
+document.querySelector('.js-apply-line').addEventListener('click', function () {
+  try { gtag('event', 'line_click', { link_location: 'recruit' }); } catch (e) {}
 });
 var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function () {
